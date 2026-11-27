@@ -84,6 +84,7 @@
       {
         "@type": "ProfilePage",
         "url": "https://mertdemirdoven.me/",
+        "dateModified": "2026-11-27",
         "inLanguage": "tr",
         "mainEntity": { "@id": "https://mertdemirdoven.me/#person" }
       },
@@ -255,6 +256,29 @@
             </figure>
           </article>
 
+          <article class="project" id="prizma">
+            <div>
+              <h3>Prizma</h3>
+              <p class="where">Kişisel proje, Kasım 2026</p>
+              <p class="summary">Redragon K617 Fizz klavye için açık kaynak RGB aydınlatma yazılımı. Klavyenin kendi efektlerini yönetir, üstüne müzikle, ekranla ve tuş vuruşlarıyla çalışan canlı efektler ekler. Üreticinin yazılımı yerine kullanılabilir.</p>
+              <ul class="facts">
+                <li><b>Canlı efektler:</b> Windows'ta çalan sesi frekans bantlarına ayırıp ışığa çevirir, ekranın renklerini klavyeye taşır, basılan tuşlara tepki verir. Sesi ve ekranı yalnızca o efekt açıkken dinler.</li>
+                <li><b>Katman düzenleyici:</b> efektler üst üste konur, her katman bir tuş grubuna uygulanır (örneğin WASD kırmızı, gerisi ateş) ve karışım moduyla birleşir.</li>
+                <li><b>Gerçek renk:</b> klavyenin LED'lerinde mavi çok baskın çıkıyordu. Yan yana renk örnekleriyle ayarlanan düzeltme (gamma 2.2, mavide ×0,45) sayesinde ekrandaki renk klavyede de aynı görünüyor.</li>
+                <li><b>Kapalıyken 6 MB:</b> pencere kapanınca arayüz tamamen kapatılır, canlı efektler Rust tarafında sürer. Tepside 6 MB RAM ve sıfıra yakın işlemci kullanır (ölçüldü).</li>
+              </ul>
+              <p class="stack">Rust, Tauri 2, Svelte 5, USB HID (hidapi), WASAPI</p>
+              <ul class="project-links">
+                <li><a href="https://github.com/Guidin9/prizma">Kaynak kodu</a></li>
+                <li><a href="https://github.com/Guidin9/prizma/releases/latest">Windows için indir</a></li>
+              </ul>
+            </div>
+            <figure class="shot">
+              <img src="/assets/img/prizma.webp" width="1200" height="750" loading="lazy" alt="Prizma'nın aydınlatma ekranı: Türkçe klavye düzeninde gökkuşağı efektinin önizlemesi ve efekt listesi">
+              <figcaption>Klavye efektleri ekranı</figcaption>
+            </figure>
+          </article>
+
           <article class="project" id="epirate">
             <div>
               <h3>EpiRate</h3>
@@ -303,12 +327,6 @@
 
         <h3 class="minor-title">Diğer projeler</h3>
         <ul class="minor">
-          <li id="prizma">
-            <h4>Prizma</h4>
-            <p>Redragon K617 Fizz klavye için açık kaynak RGB aydınlatma yazılımı. Hazır efektler, müzikle ve ekranla senkron ışık, tuş tuş katman düzenleyici; üreticinin yazılımı yerine kullanılabilir.</p>
-            <p class="stack">Rust, Tauri 2, Svelte 5, USB HID</p>
-            <ul class="project-links"><li><a href="https://github.com/Guidin9/prizma">Kaynak kodu</a></li><li><a href="https://github.com/Guidin9/prizma/releases/latest">Windows için indir</a></li></ul>
-          </li>
           <li id="claude-usage-footer">
             <h4>claude-usage-footer</h4>
             <p>Claude Code eklentisi: 5 saatlik kullanım limitinden ne kadar kaldığını alt bilgi satırında sürekli gösterir. Ağ çağrısı ve arka plan işlemi yok.</p>
@@ -437,7 +455,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <p>© 2026 Mert Demirdöven</p>
-      <p>Son güncelleme: Ekim 2026</p>
+      <p>Son güncelleme: <time datetime="2026-11-27">Kasım 2026</time></p>
     </div>
   </footer>
 

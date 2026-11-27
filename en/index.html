@@ -84,6 +84,7 @@
       {
         "@type": "ProfilePage",
         "url": "https://mertdemirdoven.me/en/",
+        "dateModified": "2026-11-27",
         "inLanguage": "en",
         "mainEntity": { "@id": "https://mertdemirdoven.me/#person" }
       }
@@ -247,6 +248,29 @@
             </figure>
           </article>
 
+          <article class="project" id="prizma">
+            <div>
+              <h3>Prizma</h3>
+              <p class="where">Personal project, November 2026</p>
+              <p class="summary">Open-source RGB lighting software for the Redragon K617 Fizz keyboard. It manages the keyboard's own effects and adds live effects driven by music, the screen and key presses. A replacement for the vendor's app.</p>
+              <ul class="facts">
+                <li><b>Live effects:</b> it splits the sound Windows is playing into frequency bands and turns them into light, carries the screen's colours onto the keys and reacts to typing. Sound and screen are captured only while such an effect is on.</li>
+                <li><b>Layer editor:</b> effects stack on top of each other, each layer covers a group of keys (say WASD in red over fire) and blends with the ones below.</li>
+                <li><b>True colour:</b> blue came out far too strong on the keyboard's LEDs. A correction tuned by eye against side-by-side swatches (gamma 2.2, blue ×0.45) makes on-screen colours look the same on the keys.</li>
+                <li><b>6 MB when closed:</b> closing the window shuts the interface down completely while live effects keep running in Rust. In the tray it uses 6 MB of RAM and next to no CPU (measured).</li>
+              </ul>
+              <p class="stack">Rust, Tauri 2, Svelte 5, USB HID (hidapi), WASAPI</p>
+              <ul class="project-links">
+                <li><a href="https://github.com/Guidin9/prizma">Source code</a></li>
+                <li><a href="https://github.com/Guidin9/prizma/releases/latest">Download for Windows</a></li>
+              </ul>
+            </div>
+            <figure class="shot">
+              <img src="/assets/img/prizma.webp" width="1200" height="750" loading="lazy" alt="Prizma's lighting screen: a rainbow effect previewed on a Turkish keyboard layout above the effect list">
+              <figcaption>Keyboard effects screen</figcaption>
+            </figure>
+          </article>
+
           <article class="project" id="epirate">
             <div>
               <h3>EpiRate</h3>
@@ -295,12 +319,6 @@
 
         <h3 class="minor-title">Other projects</h3>
         <ul class="minor">
-          <li id="prizma">
-            <h4>Prizma</h4>
-            <p>Open-source RGB lighting software for the Redragon K617 Fizz keyboard. Built-in effects, lighting synced to music and the screen, and a per-key layer editor; a replacement for the vendor's app.</p>
-            <p class="stack">Rust, Tauri 2, Svelte 5, USB HID</p>
-            <ul class="project-links"><li><a href="https://github.com/Guidin9/prizma">Source code</a></li><li><a href="https://github.com/Guidin9/prizma/releases/latest">Download for Windows</a></li></ul>
-          </li>
           <li id="claude-usage-footer">
             <h4>claude-usage-footer</h4>
             <p>A Claude Code plugin that keeps the remaining 5-hour usage limit visible in the footer. No network calls, no background process.</p>
@@ -429,7 +447,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <p>© 2026 Mert Demirdöven</p>
-      <p>Last updated: October 2026</p>
+      <p>Last updated: <time datetime="2026-11-27">November 2026</time></p>
     </div>
   </footer>
 
