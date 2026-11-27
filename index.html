@@ -23,7 +23,7 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://mertdemirdoven.me/">
   <meta property="og:title" content="Mert Demirdöven | Yazılım Mühendisliği Öğrencisi &amp; Geliştirici">
-  <meta property="og:description" content="Telefon, bilgisayar ve küçük donanımlar arasında çalışan uygulamalar: Warpshot, RestoranManage, EpiRate, On Air ve daha fazlası.">
+  <meta property="og:description" content="Telefon, bilgisayar ve küçük donanımlar arasında çalışan uygulamalar: Warpshot, Live Meter, MergeLanes, On Air ve daha fazlası.">
   <meta property="og:image" content="https://mertdemirdoven.me/assets/img/og-tr.png">
   <meta property="og:image:secure_url" content="https://mertdemirdoven.me/assets/img/og-tr.png">
   <meta property="og:image:type" content="image/png">
@@ -34,7 +34,7 @@
   <meta name="twitter:site" content="@mrt_dmrdvn1">
   <meta name="twitter:creator" content="@mrt_dmrdvn1">
   <meta name="twitter:title" content="Mert Demirdöven | Yazılım Mühendisliği Öğrencisi &amp; Geliştirici">
-  <meta name="twitter:description" content="Telefon, bilgisayar ve küçük donanımlar arasında çalışan uygulamalar: Warpshot, RestoranManage, EpiRate, On Air ve daha fazlası.">
+  <meta name="twitter:description" content="Telefon, bilgisayar ve küçük donanımlar arasında çalışan uygulamalar: Warpshot, Live Meter, MergeLanes, On Air ve daha fazlası.">
   <meta name="twitter:image" content="https://mertdemirdoven.me/assets/img/og-tr.png">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -71,7 +71,7 @@
           "url": "https://www.emu.edu.tr/"
         },
         "knowsLanguage": ["tr", "en"],
-        "knowsAbout": ["Android", "Kotlin", "Rust", ".NET", "Laravel", "React", "ESP32", "Bluetooth Low Energy"],
+        "knowsAbout": ["Android", "Kotlin", "Rust", "Go", "TypeScript", ".NET", "Laravel", "React", "ESP32", "Bluetooth Low Energy"],
         "sameAs": [
           "https://github.com/Guidin9",
           "https://www.linkedin.com/in/mertdemirdoven/",
@@ -174,28 +174,6 @@
             </figure>
           </article>
 
-          <article class="project" id="epirate">
-            <div>
-              <h3>EpiRate</h3>
-              <p class="where">Kişisel proje, Ekim 2026</p>
-              <p class="summary">Prime Video'da izlediğin bölümün IMDb puanını oynatıcının içinde, bölüm başlığının hemen altında gösteren tarayıcı eklentisi. Chrome, Brave ve Edge'de çalışır.</p>
-              <ul class="facts">
-                <li><b>Sezon grafiği:</b> rozete tıklayınca bütün bölümlerin puanı açılır. Gelecek bölümlerin adları gizli kalır, spoiler yok.</li>
-                <li><b>Doğru eşleşme:</b> "Yüzüklerin Efendisi: Güç Yüzükleri" gibi yerelleştirilmiş adlardan doğru diziyi bulur.</li>
-                <li><b>12 dilde arayüz,</b> 34 dilde Prime Video bölüm satırını okuyabiliyor.</li>
-                <li><b>Hesap, reklam ve takip yok.</b> Sonuçlar yalnızca cihazda önbelleğe alınır.</li>
-              </ul>
-              <p class="stack">JavaScript, Chrome eklentisi (Manifest V3), headless Chrome ile testler</p>
-              <ul class="project-links">
-                <li><a href="https://github.com/Guidin9/epirate">Kaynak kodu</a></li>
-              </ul>
-            </div>
-            <figure class="shot">
-              <img src="/assets/img/epirate-tr.webp" width="1200" height="750" loading="lazy" alt="Prime Video oynatıcısında bölüm başlığının altında IMDb puanı rozeti">
-              <figcaption>Bölümün puanı, oynatıcıda başlığın altında</figcaption>
-            </figure>
-          </article>
-
           <article class="project" id="live-meter">
             <div>
               <h3>Live Meter</h3>
@@ -223,6 +201,37 @@
             </div>
           </article>
 
+          <article class="project" id="mergelanes">
+            <div>
+              <h3>MergeLanes</h3>
+              <p class="where">Kişisel proje, Kasım 2026</p>
+              <p class="summary">Bilgisayardaki bütün internet bağlantılarını (Ethernet, Wi-Fi, telefonun paylaştığı internet) aynı anda kullanan ağ aracı. Açık kaynak net-merge'ün çatalı; her uygulamanın hangi bağlantıyı kullanacağını seçen şerit sistemini ben ekledim.</p>
+              <ul class="facts">
+                <li><b>Hızlar toplanır:</b> her yeni bağlantı bağlantılardan birine verilir. Bir indirmenin paralel bağlantıları hepsine yayılır, aynı sunucuya gidenler bile ayrı adaptörlere dağıtılır.</li>
+                <li><b>Uygulama başına şerit, ayarsız:</b> oyunlar ve sesli sohbet en düşük pingli bağlantıda kalır, gerisi birleştirilir. Bağlantıyı hangi uygulamanın açtığını Windows'un bağlantı tablosundan okur; tepsi menüsünden tek tıkla değişir.</li>
+                <li><b>Ölçerek düzeltildi:</b> Windows'un 15,6 ms'lik kaba saati ping ölçümünü bozuyordu. Gecikme artık yüksek çözünürlüklü sayaçla ölçülüyor.</li>
+                <li><b>Sohbetle ayar:</b> "Spotify Wi-Fi'da, Brave Ethernet'te kalsın" gibi cümleleri Gemini ile anlayan küçük pencere. Yönetici yetkisi olmadan, ayrı bir süreçte çalışır.</li>
+              </ul>
+              <p class="stack">Go, TUN (wintun, gVisor), Windows IP Helper API, WebView2, Gemini API; Windows, macOS ve Linux</p>
+              <ul class="project-links">
+                <li><a href="https://github.com/Guidin9/mergelanes">Kaynak kodu</a></li>
+                <li><a href="https://github.com/Guidin9/mergelanes/releases/latest">İndir</a></li>
+              </ul>
+            </div>
+            <figure class="shot is-chart">
+              <div class="chart" role="img" aria-label="Yurt ağında indirme hızı: Ethernet tek başına 5,5 Mbit/s, Wi-Fi tek başına 7,5 Mbit/s, MergeLanes ile ikisi aynı anda 5,6 artı 7,5, toplam 13,1 Mbit/s.">
+                <div class="chart-head">
+                  <p class="chart-title">İndirme hızı <span>Mbit/s</span></p>
+                  <ul class="chart-legend" aria-hidden="true"><li><i class="eth"></i>Ethernet</li><li><i class="wifi"></i>Wi-Fi</li></ul>
+                </div>
+                <div class="chart-row"><span class="chart-label">Yalnız Ethernet</span><span class="chart-bar"><i class="eth" style="--v:5.5" title="Ethernet: 5,5 Mbit/s"></i><b>5,5</b></span></div>
+                <div class="chart-row"><span class="chart-label">Yalnız Wi-Fi</span><span class="chart-bar"><i class="wifi" style="--v:7.5" title="Wi-Fi: 7,5 Mbit/s"></i><b>7,5</b></span></div>
+                <div class="chart-row is-total"><span class="chart-label">MergeLanes ile</span><span class="chart-bar"><i class="eth" style="--v:5.6" title="Ethernet: 5,6 Mbit/s"></i><i class="wifi" style="--v:7.5" title="Wi-Fi: 7,5 Mbit/s"></i><b>13,1 <span>(5,6 + 7,5)</span></b></span></div>
+              </div>
+              <figcaption>Cihaz başına hız sınırı olan bir yurt ağında ölçüldü</figcaption>
+            </figure>
+          </article>
+
           <article class="project" id="on-air">
             <div>
               <h3>On Air</h3>
@@ -243,6 +252,28 @@
             <figure class="shot is-render">
               <img src="/assets/img/onair.webp" width="846" height="562" loading="lazy" alt="Üst yüzünde ON AIR yazan dikdörtgen kutunun 3B modeli">
               <figcaption>3B baskılı kutunun modeli</figcaption>
+            </figure>
+          </article>
+
+          <article class="project" id="epirate">
+            <div>
+              <h3>EpiRate</h3>
+              <p class="where">Kişisel proje, Ekim 2026</p>
+              <p class="summary">Prime Video'da izlediğin bölümün IMDb puanını oynatıcının içinde, bölüm başlığının hemen altında gösteren tarayıcı eklentisi. Chrome, Brave ve Edge'de çalışır.</p>
+              <ul class="facts">
+                <li><b>Sezon grafiği:</b> rozete tıklayınca bütün bölümlerin puanı açılır. Gelecek bölümlerin adları gizli kalır, spoiler yok.</li>
+                <li><b>Doğru eşleşme:</b> "Yüzüklerin Efendisi: Güç Yüzükleri" gibi yerelleştirilmiş adlardan doğru diziyi bulur.</li>
+                <li><b>12 dilde arayüz,</b> 34 dilde Prime Video bölüm satırını okuyabiliyor.</li>
+                <li><b>Hesap, reklam ve takip yok.</b> Sonuçlar yalnızca cihazda önbelleğe alınır.</li>
+              </ul>
+              <p class="stack">JavaScript, Chrome eklentisi (Manifest V3), headless Chrome ile testler</p>
+              <ul class="project-links">
+                <li><a href="https://github.com/Guidin9/epirate">Kaynak kodu</a></li>
+              </ul>
+            </div>
+            <figure class="shot">
+              <img src="/assets/img/epirate-tr.webp" width="1200" height="750" loading="lazy" alt="Prime Video oynatıcısında bölüm başlığının altında IMDb puanı rozeti">
+              <figcaption>Bölümün puanı, oynatıcıda başlığın altında</figcaption>
             </figure>
           </article>
 
@@ -272,11 +303,11 @@
 
         <h3 class="minor-title">Diğer projeler</h3>
         <ul class="minor">
-          <li id="restoranmanage">
-            <h4>RestoranManage</h4>
-            <p>Küçük restoran ve kafeler için QR menü ve adisyon sistemi. Müşteri, mutfak, garson, kasa ve yönetici ekranları, üç aşamalı sipariş akışı ve kasa için günlük ciro özeti. Azure'da Docker ile yayına alındı.</p>
-            <p class="stack">Laravel 13, React 19, MySQL, Docker, Azure</p>
-            <ul class="project-links"><li><a href="https://github.com/Guidin9/RestoranManage">Kaynak kodu</a></li></ul>
+          <li id="prizma">
+            <h4>Prizma</h4>
+            <p>Redragon K617 Fizz klavye için açık kaynak RGB aydınlatma yazılımı. Hazır efektler, müzikle ve ekranla senkron ışık, tuş tuş katman düzenleyici; üreticinin yazılımı yerine kullanılabilir.</p>
+            <p class="stack">Rust, Tauri 2, Svelte 5, USB HID</p>
+            <ul class="project-links"><li><a href="https://github.com/Guidin9/prizma">Kaynak kodu</a></li><li><a href="https://github.com/Guidin9/prizma/releases/latest">Windows için indir</a></li></ul>
           </li>
           <li id="claude-usage-footer">
             <h4>claude-usage-footer</h4>
@@ -290,6 +321,12 @@
             <p>Arayüzleri Apple'ın Liquid Glass tasarım diliyle kuran Claude Code skill'i. Android, web, Windows, SwiftUI ve Flutter için kurallar ve şablonlar.</p>
             <p class="stack">Jetpack Compose, CSS, WinUI 3, SwiftUI, Flutter</p>
             <ul class="project-links"><li><a href="https://github.com/Guidin9/liquid-glass-design">Kaynak kodu</a></li></ul>
+          </li>
+          <li id="restoranmanage">
+            <h4>RestoranManage</h4>
+            <p>Küçük restoran ve kafeler için QR menü ve adisyon sistemi. Müşteri, mutfak, garson, kasa ve yönetici ekranları, üç aşamalı sipariş akışı ve kasa için günlük ciro özeti. Azure'da Docker ile yayına alındı.</p>
+            <p class="stack">Laravel 13, React 19, MySQL, Docker, Azure</p>
+            <ul class="project-links"><li><a href="https://github.com/Guidin9/RestoranManage">Kaynak kodu</a></li></ul>
           </li>
         </ul>
       </div>
@@ -334,13 +371,13 @@
           <p class="section-note">Projelerimde ve derslerimde kullandıklarım.</p>
         </div>
         <dl class="tech">
-          <div><dt>Programlama</dt><dd>Kotlin, Rust, C#, TypeScript, JavaScript, PHP, Python, Java, C++ (Arduino), SQL</dd></div>
+          <div><dt>Programlama</dt><dd>Kotlin, Rust, Go, C#, TypeScript, JavaScript, PHP, Python, Java, C++ (Arduino), SQL</dd></div>
           <div><dt>Mobil</dt><dd>Android (Jetpack Compose), Flutter</dd></div>
-          <div><dt>Web</dt><dd>React, Vite, Tailwind CSS, Laravel, Node.js, Express, Three.js</dd></div>
-          <div><dt>Masaüstü</dt><dd>.NET (WinForms, WinRT), Tauri</dd></div>
+          <div><dt>Web</dt><dd>React, Vue, Svelte, Vite, Tailwind CSS, Laravel, Node.js, Express, Three.js</dd></div>
+          <div><dt>Masaüstü</dt><dd>.NET (WinForms, WinRT), Tauri, WebView2</dd></div>
           <div><dt>Altyapı</dt><dd>Docker, Azure, Cloudflare Workers, Firebase, Caddy, Git, GitHub Actions</dd></div>
-          <div><dt>Donanım</dt><dd>ESP32 (S3, C3), Bluetooth LE, sensörler, M5Stack, 3B baskı</dd></div>
-          <div><dt>Yapay zekâ</dt><dd>Claude Code ile geliştirme, eklenti ve skill yazımı</dd></div>
+          <div><dt>Donanım</dt><dd>ESP32 (S3, C3), Bluetooth LE, USB HID, sensörler, M5Stack, 3B baskı</dd></div>
+          <div><dt>Yapay zekâ</dt><dd>Claude Code ile geliştirme, eklenti ve skill yazımı, Gemini API</dd></div>
           <div><dt>Tasarım</dt><dd>Figma</dd></div>
           <div><dt>Diller</dt><dd>Türkçe (ana dil), İngilizce (B2+, eğitim dilim)</dd></div>
         </dl>

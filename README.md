@@ -10,7 +10,6 @@ Source of my personal site: projects, internship, CV and contact. Served by GitH
   (`Mert_Demirdoven_CV_EN.pdf`). Both are generated: edit `_cv/cv.py`, then run
   `powershell -ExecutionPolicy Bypass -File _cv\build.ps1` (needs Python and Chrome).
   Jekyll skips folders that start with `_`, so `_cv/` is not published.
-- `/restoranmanage` redirects to the RestoranManage demo.
 
 To preview locally:
 
