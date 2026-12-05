@@ -9,8 +9,8 @@ C = {
     "<b>Sunucu odası ısı haritası:</b> ESP32-S3 ve 10 sensörle kabin sıcaklığı izleme; Node.js, Express ve SQLite backend, Docker ile Azure, Three.js ile 3B IDW ısı haritası ve M5Stack Core2 ekranı. <a href=\"https://github.com/Guidin9/server-room-heatmap\">github.com/Guidin9/server-room-heatmap</a>",
   ])],
   proj=[
-   ('Warpshot', 'Rust, iroh, Tauri, Kotlin, Cloudflare Workers', "Telefon ile bilgisayar arasında uçtan uca şifreli P2P ekran görüntüsü, metin ve dosya aktarımı. Kuantum sonrası hibrit el sıkışma, hesapsız QR eşleşme, $0 sunucu. Windows ajanı boşta 0,8 MB RAM (ölçüldü).", 'github.com/Guidin9/warpshot'),
    ('Live Meter', 'Kotlin, Jetpack Compose', "Şarj akımını ve ağ hızını Android durum çubuğunda canlı gösteren uygulama; release sürümü debug sürümünün yarısı kadar işlemci kullanıyor.", 'github.com/Guidin9/sarj-metre'),
+   ('Warpshot', 'Rust, iroh, Tauri, Kotlin, Cloudflare Workers', "Telefon ile bilgisayar arasında uçtan uca şifreli P2P ekran görüntüsü, metin ve dosya aktarımı. Kuantum sonrası hibrit el sıkışma, hesapsız QR eşleşme, $0 sunucu. Windows ajanı boşta 0,8 MB RAM (ölçüldü).", 'github.com/Guidin9/warpshot'),
    ('MergeLanes', 'Go, TUN, Windows IP Helper API, WebView2', "Bütün internet bağlantılarını aynı anda kullanan, her uygulamaya kendi şeridini veren ağ aracı (net-merge çatalı). Oyunlar en düşük pingli bağlantıda kalır, indirmeler birleşir: yurt ağında 5,5 ve 7,5 Mbit/s'lik iki bağlantı birlikte 13,1 Mbit/s (ölçüldü).", 'github.com/Guidin9/mergelanes'),
    ('Prizma', 'Rust, Tauri, Svelte, HID', "Redragon K617 Fizz klavye için açık kaynak RGB aydınlatma yazılımı: hazır efektler, müzik ve ekran senkronu, tuş tuş katman düzenleyici.", 'github.com/Guidin9/prizma'),
    ('EpiRate', 'JavaScript, Chrome eklentisi (MV3)', "Prime Video oynatıcısında bölümün IMDb puanını gösteren eklenti. Spoiler'sız sezon grafiği, yerelleştirilmiş adlardan eşleştirme, 12 dilde arayüz.", 'github.com/Guidin9/epirate'),
@@ -30,8 +30,8 @@ C = {
     "<b>Server room heatmap:</b> rack monitoring with an ESP32-S3 and 10 sensors; Node.js, Express and SQLite on Azure with Docker, a 3D IDW heatmap in Three.js and an M5Stack Core2 display. <a href=\"https://github.com/Guidin9/server-room-heatmap\">github.com/Guidin9/server-room-heatmap</a>",
   ])],
   proj=[
-   ('Warpshot', 'Rust, iroh, Tauri, Kotlin, Cloudflare Workers', "End-to-end encrypted P2P transfer of screenshots, text and files between a phone and a PC. Post-quantum hybrid handshake, account-free QR pairing, $0 server. The Windows agent idles at 0.8 MB of RAM (measured).", 'github.com/Guidin9/warpshot'),
    ('Live Meter', 'Kotlin, Jetpack Compose', "Live charging current and network speed in Android's status bar; the release build uses half the CPU of the debug build.", 'github.com/Guidin9/sarj-metre'),
+   ('Warpshot', 'Rust, iroh, Tauri, Kotlin, Cloudflare Workers', "End-to-end encrypted P2P transfer of screenshots, text and files between a phone and a PC. Post-quantum hybrid handshake, account-free QR pairing, $0 server. The Windows agent idles at 0.8 MB of RAM (measured).", 'github.com/Guidin9/warpshot'),
    ('MergeLanes', 'Go, TUN, Windows IP Helper API, WebView2', "A network tool that uses every internet connection at once, with a lane for each app (a fork of net-merge). Games stay on the lowest-ping link and downloads are merged: on a dorm network, links of 5.5 and 7.5 Mbit/s gave 13.1 Mbit/s together (measured).", 'github.com/Guidin9/mergelanes'),
    ('Prizma', 'Rust, Tauri, Svelte, HID', "Open-source RGB lighting software for the Redragon K617 Fizz keyboard: built-in effects, music and screen sync, a per-key layer editor.", 'github.com/Guidin9/prizma'),
    ('EpiRate', 'JavaScript, Chrome extension (MV3)', "Shows the IMDb rating of the current episode inside the Prime Video player. Spoiler-free season chart, matching from localized titles, interface in 12 languages.", 'github.com/Guidin9/epirate'),

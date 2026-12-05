@@ -1,0 +1,270 @@
+/*
+  Page-specific pieces for the portfolio demo, built in the america-ui grammar: ink opacities,
+  40/24/16px concentric radii, artwork shadow, out-quint motion. Loads after america-ui.css.
+  The motion (hero carousel, caption ticker, word and section reveals) comes from america-ui.css
+  and america-ui.js; this file only adds what the slides and project cards look like.
+*/
+
+/* ── Skip link: hidden until focused, then a navy pill at the top left ── */
+.pf-skip {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: var(--au-z-modal);
+  padding: 10px 18px;
+  border-radius: var(--au-radius-pill);
+  background: var(--au-primary);
+  color: var(--au-text-on-brand);
+  font-weight: 500;
+  text-decoration: none;
+  translate: 0 -200%;
+}
+.pf-skip:focus-visible { translate: 0 0; outline: 2px solid var(--au-ring); outline-offset: 2px; }
+main:focus, section[tabindex="-1"]:focus { outline: none; }
+
+/* ── Header: no wordmark, only the Menu pill, kept in the header's right-hand column ── */
+.pf-menu-btn { grid-column: 2; }
+
+/* ── Hero: the full name stays on one line (it is the h1, for name searches) ── */
+.au-hero { text-wrap: balance; }
+@media (width >= 768px) { .pf-name { white-space: nowrap; } }
+
+/* ── Hero: a readable measure for the two-sentence intro, then the CV button under it ── */
+.au-hero-frame__heading .au-intro { max-width: 40rem; text-wrap: balance; }
+.pf-cv { align-self: center; gap: 8px; margin-top: var(--au-space-2); }
+
+/* ── Hero backdrop: MergeLanes has no picture, so its layer is a blue gradient ── */
+.pf-tint--blue { background: radial-gradient(closest-side, #0066c5, #002664); }
+
+/* ── Hero slides: product shots on a light plate with a faint per-project tint ── */
+.pf-carousel { box-shadow: var(--au-shadow-1), 0 0 0 1px var(--au-shadow-edge); }
+.pf-slide {
+  --tint: #0066c5;
+  background:
+    radial-gradient(110% 75% at 50% 100%, color-mix(in srgb, var(--tint) 16%, transparent), transparent 72%),
+    linear-gradient(139.755deg, #fafafa 3.45%, #eee 94.98%);
+}
+/* On Air is a transparent render: a flat light plate in light mode; the dark rules below win in dark */
+.pf-slide.pf-slide--object { background: #eceef1; }
+:root[data-theme="dark"] .pf-slide {
+  background:
+    radial-gradient(110% 75% at 50% 100%, color-mix(in srgb, var(--tint) 22%, transparent), transparent 72%),
+    linear-gradient(var(--au-bg-tertiary), var(--au-bg-tertiary)), var(--au-surface-muted);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .pf-slide {
+    background:
+      radial-gradient(110% 75% at 50% 100%, color-mix(in srgb, var(--tint) 22%, transparent), transparent 72%),
+      linear-gradient(var(--au-bg-tertiary), var(--au-bg-tertiary)), var(--au-surface-muted);
+  }
+}
+.pf-slide img, .pf-slide .pf-chart { -webkit-user-drag: none; }
+
+/* Every picture is shown whole: it sits in the space under the caption pill and scales down to
+   fit, never cropped by the card's edge. */
+.pf-slide--window, .pf-slide--phone, .pf-slide--object, .pf-slide--chart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6%;
+  padding: 116px 20px 24px;
+}
+@media (width >= 768px) {
+  .pf-slide--window, .pf-slide--phone, .pf-slide--object, .pf-slide--chart { padding: 136px 48px 40px; }
+}
+.pf-slide--window img, .pf-slide--phone img, .pf-slide--object img {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+}
+.pf-slide--window img { border-radius: 12px; box-shadow: var(--au-shadow-artwork), 0 0 0 1px var(--au-border-tertiary); }
+@media (width >= 768px) { .pf-slide--window img { border-radius: 14px; } }
+/* Phone: both Live Meter screens side by side, full height of the free space */
+.pf-slide--phone { --tint: #34c759; }
+.pf-slide--phone img { max-width: 47%; border-radius: 22px; box-shadow: var(--au-shadow-artwork), 0 0 0 1px var(--au-border-tertiary); }
+@media (width >= 768px) { .pf-slide--phone img { border-radius: 28px; } }
+/* Physical object (a transparent render): light plate in light mode, the dark plate in dark mode */
+.pf-slide--object { --tint: #ff3b30; }
+/* MergeLanes: the chart card */
+.pf-slide--chart { --tint: #002664; }
+.pf-slide:nth-child(5) { --tint: #af52de; }
+.pf-slide:nth-child(6) { --tint: #f5c518; }
+
+/* ── Stats band: measured numbers ── */
+.pf-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--au-space-10) var(--au-gutter);
+  text-align: center;
+}
+@media (width >= 1024px) { .pf-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.pf-stat { display: flex; flex-direction: column; align-items: center; gap: var(--au-space-3); }
+.pf-stat .au-stat { font-size: clamp(2.25rem, 5vw, 4rem); }
+.pf-stat p { max-width: 15rem; color: var(--au-text-secondary); font-size: 0.875rem; line-height: 1.5; }
+
+/* ── Feature media variants ── */
+.pf-media { background: linear-gradient(139.755deg, #fafafa 3.45%, #eee 94.98%); }
+:root[data-theme="dark"] .pf-media { background: var(--au-surface-muted); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .pf-media { background: var(--au-surface-muted); } }
+
+/* Desktop app window, centred and whole */
+.pf-window {
+  position: absolute;
+  inset: 0;
+  width: 84%;
+  height: auto;
+  margin: auto;
+  border-radius: 14px;
+  box-shadow: var(--au-shadow-artwork), 0 0 0 1px var(--au-border-tertiary);
+}
+/* Two phones side by side, whole */
+.pf-phones { position: absolute; inset: 8%; display: flex; align-items: center; justify-content: center; gap: 6%; }
+.pf-phones img {
+  width: 40%;
+  height: auto;
+  border-radius: 22px;
+  box-shadow: var(--au-shadow-artwork), 0 0 0 1px var(--au-border-tertiary);
+}
+/* Physical object (a transparent render): light plate in light mode, the muted surface in dark */
+.pf-object { background: #eceef1; }
+:root[data-theme="dark"] .pf-object { background: var(--au-surface-muted); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .pf-object { background: var(--au-surface-muted); } }
+.pf-object img { position: absolute; inset: 0; margin: auto; width: 82%; height: auto; }
+/* Artwork settles a few pixels up on hover, never more */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pf-window, .pf-phones img, .pf-object img { transition: translate 700ms var(--au-ease-out-quint); }
+  .au-feature:hover .pf-window, .au-feature:hover .pf-object img { translate: 0 -6px; }
+  .au-feature:hover .pf-phones img { translate: 0 -6px; }
+}
+
+/* MergeLanes: bar chart on a product plate */
+.pf-chart-wrap { position: absolute; inset: 0; display: grid; place-items: center; padding: 8%; }
+.pf-chart { width: 100%; }
+.pf-chart--hero { width: min(440px, 100%); }
+.pf-chart__legend { display: flex; gap: var(--au-space-4); color: var(--au-text-secondary); font-size: 0.75rem; }
+.pf-chart__legend span { display: inline-flex; align-items: center; gap: 6px; }
+.pf-chart__legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.pf-chart__row { display: grid; gap: 6px; }
+.pf-chart__label { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--au-text-secondary); }
+.pf-chart__label strong { color: var(--au-text); font-weight: 500; font-variant-numeric: tabular-nums; }
+.pf-chart__track { height: 12px; border-radius: 9999px; background: var(--au-bg-tertiary); overflow: hidden; }
+.pf-chart__bar { display: flex; height: 100%; }
+.pf-chart__bar > span { flex: 1; }
+/* A hairline of the plate colour between the two parts of the merged bar, so they read apart
+   without relying on colour alone. */
+.pf-chart__bar > span + span { box-shadow: inset 2px 0 0 var(--au-surface-raised); }
+/* Narrow phones: the plate is taller than a square card allows, so tighten it */
+@media (width < 400px) {
+  .pf-chart-wrap { padding: 4%; }
+  .pf-chart { padding: 14px 16px; gap: 10px; }
+  .pf-chart__note { font-size: 0.6875rem; }
+}
+.pf-chart__eth { background: var(--au-blue-700); }
+.pf-chart__wifi { background: var(--au-blue-500); }
+.pf-chart__note { color: var(--au-text-secondary); font-size: 0.75rem; }
+.pf-chart__parts { color: var(--au-text-secondary); font-weight: 400; }
+
+/* ── Feature copy extras ── */
+.pf-kicker { color: var(--au-text-secondary); font-size: 0.875rem; line-height: 1.4; }
+.pf-tech { color: var(--au-text-secondary); font-size: 0.875rem; line-height: 1.5; }
+.pf-links { display: flex; flex-wrap: wrap; gap: var(--au-space-2) var(--au-space-6); margin-top: var(--au-space-2); }
+.au-feature__copy .pf-links .au-link-quiet { margin-top: 0; }
+
+/* "Ayrıntılar": the live site's four facts per project, folded under the summary. It opens with a
+   height transition where the browser can animate to auto (interpolate-size), instantly elsewhere. */
+.pf-more > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  border-radius: var(--au-radius-chip);
+  color: var(--au-text);
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+.pf-more > summary::-webkit-details-marker { display: none; }
+.pf-more > summary:focus-visible { outline: 2px solid var(--au-ring); outline-offset: 2px; }
+.pf-more > summary svg { transition: rotate var(--au-dur-base) var(--au-ease-out-quint); }
+.pf-more[open] > summary svg { rotate: 180deg; }
+@media (hover: hover) { .pf-more > summary:hover { text-decoration: underline; text-underline-offset: 4px; } }
+.pf-facts {
+  display: grid;
+  gap: var(--au-space-3);
+  margin: var(--au-space-3) 0 0;
+  padding-left: 1.1em;
+  list-style: disc;
+  color: var(--au-text-secondary);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.pf-facts li::marker { color: var(--au-text-tertiary); }
+.pf-facts b { color: var(--au-text); font-weight: 500; }
+@supports (interpolate-size: allow-keywords) {
+  @media (prefers-reduced-motion: no-preference) {
+    .pf-more { interpolate-size: allow-keywords; }
+    .pf-more::details-content {
+      height: 0;
+      overflow: clip;
+      opacity: 0;
+      transition: height 320ms var(--au-ease-out-quint), opacity 320ms var(--au-ease-out-quint),
+        content-visibility 320ms allow-discrete;
+    }
+    .pf-more[open]::details-content { height: auto; opacity: 1; }
+  }
+}
+
+/* Link cards: the arrow nudges toward where it goes */
+.au-link-card__arrow { transition: translate var(--au-dur-base) var(--au-ease-out-quint); }
+@media (hover: hover) { .au-link-card:hover .au-link-card__arrow { translate: 3px 0; } }
+
+/* ── Experience list ── */
+.pf-narrow { max-width: 660px; margin-inline: auto; }
+.pf-row-title { font-weight: 500; }
+.pf-row-meta { color: var(--au-text-secondary); font-size: 0.875rem; }
+.pf-row-body { margin-top: var(--au-space-2); color: var(--au-text-secondary); }
+
+/* ── Technologies: label / value rows, values left-aligned ── */
+.pf-techlist { display: flex; flex-direction: column; }
+.pf-techlist > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--au-space-1);
+  padding-block: var(--au-space-4);
+}
+.pf-techlist > div + div { border-top: 1px solid var(--au-border-tertiary); }
+.pf-techlist dt { font-weight: 500; }
+.pf-techlist dd { color: var(--au-text-secondary); }
+@media (width >= 640px) {
+  .pf-techlist > div { grid-template-columns: 9rem minmax(0, 1fr); gap: var(--au-space-4); }
+}
+
+/* ── Contact ── */
+.pf-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--au-space-3); }
+.pf-email { font-family: var(--au-font-display); font-size: clamp(1.25rem, 4vw, 1.75rem); letter-spacing: var(--au-tracking-display); color: var(--au-text); text-decoration: none; overflow-wrap: anywhere; }
+@media (hover: hover) { .pf-email:hover { text-decoration: underline; text-underline-offset: 0.15em; text-decoration-thickness: 1.5px; } }
+
+.section-head { display: flex; flex-direction: column; align-items: center; gap: var(--au-space-6); text-align: center; }
+.section-head > .au-section-title { margin-bottom: 0; }
+
+/* ── Scrolling: anchors glide, and land clear of the top edge ── */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+section[id], article[id], a[id].au-link-card { scroll-margin-top: 2rem; }
+
+/* The chart's bars grow once the card is in view */
+.au-motion [data-bars] .pf-chart__bar { clip-path: inset(0 100% 0 0); transition: clip-path 1.2s var(--au-ease-out-quint); }
+.au-motion [data-bars] .pf-chart__row:nth-of-type(2) .pf-chart__bar { transition-delay: 350ms; }
+.au-motion [data-bars] .pf-chart__row:nth-of-type(3) .pf-chart__bar { transition-delay: 500ms; }
+.au-motion [data-bars] .pf-chart__row:nth-of-type(4) .pf-chart__bar { transition-delay: 650ms; }
+.au-motion .is-in [data-bars] .pf-chart__bar { clip-path: inset(0); }
+
+/* A brief blue ring marks the project the hero caption sent you to */
+.au-feature__media { transition: box-shadow 400ms var(--au-ease-out-quint); }
+.au-feature[data-hit] .au-feature__media { box-shadow: 0 0 0 3px var(--au-blue-500); }
+
+@media (prefers-reduced-motion: reduce) {
+  .au-link-card__arrow, .pf-more > summary svg { transition: none; }
+}

@@ -1,15 +1,15 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff">
   <title>Mert Demirdöven | Software Engineering Student &amp; Developer</title>
   <meta name="description" content="Mert Demirdöven, final-year software engineering student at EMU. Projects across Android, Windows, the web and ESP32 hardware, plus internship, CV and contact.">
   <meta name="author" content="Mert Demirdöven">
   <meta name="google-site-verification" content="sPOEM-5lWu1ATSrI1Y7IrAj1O3FtnqjpdgO5YhkXNhE">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#f3f5f7" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0c1621" media="(prefers-color-scheme: dark)">
   <meta name="format-detection" content="telephone=no">
 
   <link rel="canonical" href="https://mertdemirdoven.me/en/">
@@ -23,7 +23,7 @@
   <meta property="og:locale:alternate" content="tr_TR">
   <meta property="og:url" content="https://mertdemirdoven.me/en/">
   <meta property="og:title" content="Mert Demirdöven | Software Engineering Student &amp; Developer">
-  <meta property="og:description" content="Apps that run between a phone, a computer and small pieces of hardware: Warpshot, Live Meter, MergeLanes, On Air and more.">
+  <meta property="og:description" content="Apps that run between a phone, a computer and small pieces of hardware: Live Meter, Warpshot, MergeLanes, On Air and more.">
   <meta property="og:image" content="https://mertdemirdoven.me/assets/img/og-en.png">
   <meta property="og:image:secure_url" content="https://mertdemirdoven.me/assets/img/og-en.png">
   <meta property="og:image:type" content="image/png">
@@ -34,23 +34,40 @@
   <meta name="twitter:site" content="@mrt_dmrdvn1">
   <meta name="twitter:creator" content="@mrt_dmrdvn1">
   <meta name="twitter:title" content="Mert Demirdöven | Software Engineering Student &amp; Developer">
-  <meta name="twitter:description" content="Apps that run between a phone, a computer and small pieces of hardware: Warpshot, Live Meter, MergeLanes, On Air and more.">
+  <meta name="twitter:description" content="Apps that run between a phone, a computer and small pieces of hardware: Live Meter, Warpshot, MergeLanes, On Air and more.">
   <meta name="twitter:image" content="https://mertdemirdoven.me/assets/img/og-en.png">
-
+  <meta name="application-name" content="Mert Demirdöven">
+  <meta name="apple-mobile-web-app-title" content="Mert Demirdöven">
+  <script>
+    /* america-ui theme-init (inline so the first paint has the right scheme) */
+    (function () {
+      var KEY = "au-theme", COLORS = { light: "#ffffff", dark: "#0b0d12" }, pref = "system";
+      try {
+        var s = localStorage.getItem(KEY), old = localStorage.getItem("theme");
+        if (!s && (old === "light" || old === "dark")) { s = old; localStorage.setItem(KEY, old); }
+        if (old !== null) localStorage.removeItem("theme"); // the previous site's key
+        if (s === "light" || s === "dark") pref = s;
+      } catch (e) {}
+      var media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null, root = document.documentElement;
+      function apply(p) {
+        var theme = p === "dark" || (p === "system" && media && media.matches) ? "dark" : "light";
+        root.setAttribute("data-theme", theme); root.setAttribute("data-theme-pref", p);
+        var meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute("content", COLORS[theme]);
+      }
+      apply(pref);
+      if (media && media.addEventListener) media.addEventListener("change", function () { if (root.getAttribute("data-theme-pref") === "system") apply("system"); });
+    })();
+  </script>
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/assets/img/favicon-96.png" type="image/png" sizes="96x96">
   <link rel="icon" href="/assets/img/icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="application-name" content="Mert Demirdöven">
-  <meta name="apple-mobile-web-app-title" content="Mert Demirdöven">
-
-  <script>try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
-  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&family=Inter+Tight:wght@400..600&family=Newsreader:opsz,wght@6..72,400..500&display=swap">
+  <link rel="stylesheet" href="/assets/css/america-ui.css">
+  <link rel="stylesheet" href="/assets/css/portfolio.css">
 
   <script type="application/ld+json">
   {
@@ -84,7 +101,7 @@
       {
         "@type": "ProfilePage",
         "url": "https://mertdemirdoven.me/en/",
-        "dateModified": "2026-11-27",
+        "dateModified": "2026-12-05",
         "inLanguage": "en",
         "mainEntity": { "@id": "https://mertdemirdoven.me/#person" }
       }
@@ -92,365 +109,445 @@
   }
   </script>
 </head>
-
 <body>
-  <a class="skip" href="#content">Skip to content</a>
+  <a class="pf-skip" href="#content">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="/en/">Mert Demirdöven</a>
-      <nav class="site-nav" aria-label="Sections">
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <div class="tools">
-        <a class="lang" href="/" hreflang="tr" lang="tr" aria-label="TR, Türkçe oku">TR</a>
-        <button class="theme-toggle" type="button" data-theme-toggle data-label-dark="Switch to dark theme" data-label-light="Switch to light theme" aria-label="Switch to dark theme">
-          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
-          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main id="content">
-
-    <section class="hero" aria-labelledby="name">
-      <div class="wrap">
-        <h1 id="name"><span>Mert</span> <span>Demirdöven</span></h1>
-
-        <p class="lead">I'm a final-year <strong>Software Engineering</strong> student at Eastern Mediterranean University, taught in English. I write the tools I use every day, the kind that run between a phone, a computer and small pieces of hardware. Before I call something fast or light, I measure it.</p>
-
-        <div class="actions">
-          <a class="btn" href="/assets/Cv/Mert_Demirdoven_CV_EN.pdf" download="Mert_Demirdoven_CV_EN.pdf">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16"/></svg>
-            Download CV (PDF)
-          </a>
-          <ul class="links-inline">
-            <li><a href="mailto:contact@mertdemirdoven.me">contact@mertdemirdoven.me</a></li>
-            <li><a href="https://github.com/Guidin9" rel="me">GitHub</a></li>
-            <li><a href="https://www.linkedin.com/in/mertdemirdoven/" rel="me">LinkedIn</a></li>
-          </ul>
+  <main class="au-stack-sections" id="content" tabindex="-1">
+    <!-- Hero: a carousel of my projects. The white pill on the picture names the project on screen
+         and links to it (the site's prompt box, turned into a caption). -->
+    <section class="au-hero-frame" aria-labelledby="hero-title" data-au-carousel data-au-slide-label="slide">
+      <div class="au-hero-frame__backdrop" aria-hidden="true">
+        <div class="au-hero-frame__tint">
+          <div class="au-hero-frame__tint-layer" style="background-image:url(/assets/img/live-meter-battery.webp)"></div>
+          <div class="au-hero-frame__tint-layer" style="background-image:url(/assets/img/warpshot.webp)"></div>
+          <div class="au-hero-frame__tint-layer pf-tint--blue"></div>
+          <div class="au-hero-frame__tint-layer" style="background-image:url(/assets/img/onair.webp)"></div>
+          <div class="au-hero-frame__tint-layer" style="background-image:url(/assets/img/prizma.webp)"></div>
+          <div class="au-hero-frame__tint-layer" style="background-image:url(/assets/img/epirate-en.webp)"></div>
         </div>
+      </div>
+      <header class="au-header">
+        <button class="au-btn au-btn--md pf-menu-btn" type="button" popovertarget="menu" aria-haspopup="dialog">Menu</button>
+      </header>
+
+      <div class="au-hero-frame__heading au-enter" data-order="1">
+        <h1 id="hero-title" class="au-hero">Hi, I’m <span class="pf-name">Mert Demirdöven</span></h1>
+        <p class="au-intro">I’m a final-year Software Engineering student at Eastern Mediterranean University. I write tools that run between a phone, a computer and small pieces of hardware.</p>
+        <a class="au-btn au-btn--elevated au-btn--md pf-cv" href="/assets/Cv/Mert_Demirdoven_CV_EN.pdf" download="Mert_Demirdoven_CV_EN.pdf">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14"/></svg>
+          Download CV (PDF)
+        </a>
+      </div>
+
+      <div class="au-hero-media">
+        <a class="au-caption au-enter" data-order="2" href="#live-meter" id="hero-caption" data-au-caption-link>
+          <span class="au-sr-only" data-au-ticker-sr>Live Meter: charging current and network speed, in the status bar.</span>
+          <span class="au-ticker" data-au-ticker aria-hidden="true"><span class="au-ticker__line">Live Meter: charging current and network speed, in the status bar.</span></span>
+          <span class="au-caption__go" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </span>
+        </a>
+        <div class="au-hero-media__picture au-carousel pf-carousel au-enter" data-order="3" role="region" aria-roledescription="carousel" aria-label="Screens from my projects">
+          <figure class="au-carousel__slide pf-slide pf-slide--phone" data-caption="Live Meter: charging current and network speed, in the status bar." data-href="#live-meter">
+            <img src="/assets/img/live-meter-battery.webp" width="540" height="1170" alt="Live Meter’s battery screen: live charging current and time to full (Turkish UI)">
+            <img src="/assets/img/live-meter-network.webp" width="540" height="1170" alt="Live Meter’s network screen: download, upload and today’s data use (Turkish UI)">
+          </figure>
+          <figure class="au-carousel__slide pf-slide pf-slide--window" data-caption="Warpshot: a screenshot on your phone with one shortcut." data-href="#warpshot">
+            <img src="/assets/img/warpshot.webp" width="1200" height="750" alt="Warpshot’s Windows app listing paired devices (Turkish UI)">
+          </figure>
+          <figure class="au-carousel__slide pf-slide pf-slide--chart" data-caption="MergeLanes: every connection at once." data-href="#mergelanes">
+            <div class="au-card au-card--plate pf-chart pf-chart--hero" role="img" aria-label="Download speed on a dormitory network: Ethernet alone 5.5 Mbit/s, Wi-Fi alone 7.5 Mbit/s, both at once through MergeLanes 5.6 plus 7.5, 13.1 Mbit/s in total.">
+              <strong class="au-label-s au-strong">Download speed, Mbit/s</strong>
+              <div class="pf-chart__legend" aria-hidden="true"><span><i class="pf-chart__eth"></i>Ethernet</span><span><i class="pf-chart__wifi"></i>Wi-Fi</span></div>
+              <div class="pf-chart__row" aria-hidden="true">
+                <div class="pf-chart__label"><span>Ethernet alone</span><strong>5.5</strong></div>
+                <div class="pf-chart__track"><div class="pf-chart__bar" style="width:42%"><span class="pf-chart__eth"></span></div></div>
+              </div>
+              <div class="pf-chart__row" aria-hidden="true">
+                <div class="pf-chart__label"><span>Wi-Fi alone</span><strong>7.5</strong></div>
+                <div class="pf-chart__track"><div class="pf-chart__bar" style="width:57.3%"><span class="pf-chart__wifi"></span></div></div>
+              </div>
+              <div class="pf-chart__row" aria-hidden="true">
+                <div class="pf-chart__label"><span>With MergeLanes</span><strong>13.1</strong></div>
+                <div class="pf-chart__track"><div class="pf-chart__bar" style="width:100%"><span class="pf-chart__eth" style="flex:42.7"></span><span class="pf-chart__wifi" style="flex:57.3"></span></div></div>
+              </div>
+            </div>
+          </figure>
+          <figure class="au-carousel__slide pf-slide pf-slide--object" data-caption="On Air: the light at the door turns on with the camera." data-href="#on-air">
+            <img src="/assets/img/onair.webp" width="1000" height="683" alt="3D model of the box with ON AIR on its top face" decoding="async">
+          </figure>
+          <figure class="au-carousel__slide pf-slide pf-slide--window" data-caption="Prizma: keyboard lighting, driven by music and the screen." data-href="#prizma">
+            <img src="/assets/img/prizma.webp" width="1200" height="750" alt="Prizma’s lighting screen: keyboard preview and effect list" decoding="async">
+          </figure>
+          <figure class="au-carousel__slide pf-slide pf-slide--window" data-caption="EpiRate: the episode’s IMDb rating, inside the player." data-href="#epirate">
+            <img src="/assets/img/epirate-en.webp" width="1200" height="750" alt="IMDb rating under the episode title in the Prime Video player" decoding="async">
+          </figure>
+        </div>
+      </div>
+
+      <div class="au-hero-controls au-enter" data-order="4" role="group" aria-label="Project pictures">
+        <button class="au-btn au-btn--secondary au-btn--icon-lg" type="button" data-au-prev aria-label="Previous project">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <button class="au-btn au-btn--secondary au-btn--icon-lg au-play" type="button" data-au-play data-label-play="Play the projects" data-label-pause="Pause" aria-label="Pause" data-paused="false">
+          <svg class="au-play__pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>
+          <svg class="au-play__play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+        </button>
+        <button class="au-btn au-btn--secondary au-btn--icon-lg" type="button" data-au-next aria-label="Next project">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
       </div>
     </section>
 
-    <section class="section" id="projects" aria-labelledby="projects-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="projects-title">Projects</h2>
-          <p class="section-note">What I've built over the past year. All of the source code is on GitHub.</p>
-        </div>
+    <!-- Manifesto: the motto -->
+    <section class="au-container">
+      <p class="au-manifesto au-copy-block" data-au-words>
+        I build small, simple tools
+        <span class="au-inline-chip au-inline-chip--primary" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        that actually get used.
+      </p>
+    </section>
 
-        <div class="projects">
+    <!-- Measured numbers -->
+    <section class="au-container" aria-label="What I measured">
+      <div class="pf-stats">
+        <div class="pf-stat" data-au-reveal><span class="au-stat">0.8 MB</span><p>The RAM Warpshot’s Windows agent uses at idle.</p></div>
+        <div class="pf-stat" data-au-reveal style="--au-delay:80ms"><span class="au-stat">13.1</span><p>Mbit/s: Ethernet and Wi-Fi together through MergeLanes, on a dorm network.</p></div>
+        <div class="pf-stat" data-au-reveal style="--au-delay:160ms"><span class="au-stat">6 MB</span><p>Prizma in the tray, even with live effects running.</p></div>
+        <div class="pf-stat" data-au-reveal style="--au-delay:240ms"><span class="au-stat">~4 weeks</span><p>Estimated battery life of the On Air sign on 3000 mAh.</p></div>
+      </div>
+    </section>
 
-          <article class="project" id="warpshot">
-            <div>
-              <h3>Warpshot</h3>
-              <p class="where">Personal project, in daily use since October 2026</p>
-              <p class="summary">An open-source app that sends screenshots, text and files between a phone and a PC. Take a screenshot, press one shortcut, and it lands on your phone without a single window opening. Going the other way, pick the PC in the phone's share sheet.</p>
-              <ul class="facts">
-                <li><b>End-to-end encrypted P2P:</b> QUIC and TLS 1.3, with a post-quantum hybrid (X-Wing) handshake inside.</li>
-                <li><b>No accounts:</b> devices pair by QR code. The server can't add devices to a group or read anything.</li>
-                <li><b>0.8 MB of RAM:</b> the Windows agent's idle memory, measured on every release. CPU use is close to zero.</li>
-                <li><b>$0 server:</b> a tiny Cloudflare Worker that only authenticates devices and wakes them up.</li>
-              </ul>
-              <p class="stack">Rust, iroh, Tauri, Kotlin and Jetpack Compose, Cloudflare Workers, Firebase Cloud Messaging</p>
-              <ul class="project-links">
-                <li><a href="https://github.com/Guidin9/warpshot">Source code</a></li>
-              </ul>
+    <!-- Projects, in my order -->
+    <section class="au-container" id="projects" aria-labelledby="projects-title">
+      <div class="section-head au-copy-block" style="margin-bottom:6rem">
+        <h2 id="projects-title" class="au-section-title" data-au-words="once">Projects.</h2>
+        <p class="au-body-lg au-secondary au-measure" data-au-reveal style="--au-delay:200ms">What I’ve built over the past year. All of the source code is on GitHub.</p>
+      </div>
+      <div class="au-feature-list">
+        <article class="au-feature" id="live-meter">
+          <div class="au-feature__media au-card au-card--media pf-media" data-au-reveal="soft">
+            <div class="pf-phones">
+              <img src="/assets/img/live-meter-battery.webp" width="540" height="1170" alt="Live Meter’s battery screen: live charging current, time to full and a current graph (Turkish UI)" loading="lazy">
+              <img src="/assets/img/live-meter-network.webp" width="540" height="1170" alt="Live Meter’s network screen: live speed and today’s hourly Wi-Fi and mobile use (Turkish UI)" loading="lazy">
             </div>
-            <figure class="shot">
-              <img src="/assets/img/warpshot.webp" width="1200" height="750" loading="lazy" alt="Warpshot's Windows app listing paired devices: a PC, a tablet and a phone (Turkish UI)">
-              <figcaption>Windows app, paired devices</figcaption>
-            </figure>
-          </article>
-
-          <article class="project" id="live-meter">
-            <div>
-              <h3>Live Meter</h3>
-              <p class="where">Personal project, October 2026</p>
-              <p class="summary">An Android app that shows charging current and network speed live in the status bar: how many mA the phone is taking in or using right now, when it will be full, and how much data has been used today.</p>
-              <ul class="facts">
+          </div>
+          <div class="au-feature__copy" data-au-reveal="soft" style="--au-delay:120ms">
+            <p class="pf-kicker">Live Meter · October 2026</p>
+            <h3 class="au-feature-title">Charging current and network speed, in the status bar.</h3>
+            <p class="au-body-lg au-secondary">Shows at a glance how many mA the phone is taking in right now, when it will be full and how much data it has used today.</p>
+            <details class="pf-more">
+              <summary>Details<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+              <ul class="pf-facts">
                 <li><b>Two live status-bar icons:</b> charging current (mA or W) and network speed. By default the current icon only appears while charging.</li>
-                <li><b>Daily summary:</b> mAh charged and used today. On Samsung, the time remaining matches the lock screen's estimate.</li>
-                <li><b>Network history:</b> mobile and Wi-Fi use by hour, for the last 7 days and for this month. The data comes from the system's own records, so days before install show up too.</li>
+                <li><b>Daily summary:</b> mAh charged and used today. On Samsung, the time remaining matches the lock screen’s estimate.</li>
+                <li><b>Network history:</b> mobile and Wi-Fi use by hour, for the last 7 days and for this month. The data comes from the system’s own records, so days before install show up too.</li>
                 <li><b>Battery-friendly:</b> the icon is redrawn only when the current changes by 10 mA, and updates slow down when the phone heats up. In measurements, the release build used half the CPU of the debug build.</li>
               </ul>
-              <p class="stack">Kotlin, Jetpack Compose, Android foreground service, BatteryManager, NetworkStatsManager</p>
-              <ul class="project-links">
-                <li><a href="https://github.com/Guidin9/sarj-metre">Source code</a></li>
-                <li><a href="https://github.com/Guidin9/sarj-metre/releases/latest">Download for Android</a></li>
-              </ul>
+            </details>
+            <p class="pf-tech">Kotlin, Jetpack Compose, Android foreground service, BatteryManager, NetworkStatsManager</p>
+            <div class="pf-links">
+              <a class="au-link-quiet" href="https://github.com/Guidin9/sarj-metre">Source code<span class="au-sr-only">: Live Meter</span></a>
+              <a class="au-link-quiet" href="https://github.com/Guidin9/sarj-metre/releases/latest">Download for Android<span class="au-sr-only">: Live Meter</span></a>
             </div>
-            <div class="phones">
-              <figure class="shot is-phone">
-                <img src="/assets/img/live-meter-battery.webp" width="540" height="1170" loading="lazy" alt="Live Meter's battery screen: live charging current, time to full and a current graph (Turkish UI)">
-              </figure>
-              <figure class="shot is-phone">
-                <img src="/assets/img/live-meter-network.webp" width="540" height="1170" loading="lazy" alt="Live Meter's network screen: live speed and today's hourly Wi-Fi and mobile use (Turkish UI)">
-              </figure>
-            </div>
-          </article>
+          </div>
+        </article>
 
-          <article class="project" id="mergelanes">
-            <div>
-              <h3>MergeLanes</h3>
-              <p class="where">Personal project, November 2026</p>
-              <p class="summary">A network tool that uses every internet connection on the computer at once: Ethernet, Wi-Fi and a phone's hotspot. It is a fork of the open-source net-merge; I added the lanes, which choose the connection each app uses.</p>
-              <ul class="facts">
-                <li><b>Speeds add up:</b> every new connection goes to one of the links. A download's parallel connections spread over all of them, even when they go to the same server.</li>
-                <li><b>A lane per app, no setup:</b> games and voice chat stay on the lowest-ping link and everything else is merged. It reads which app opened each connection from Windows' connection table; one click in the tray menu changes it.</li>
-                <li><b>Fixed by measuring:</b> Windows' coarse 15.6 ms clock was skewing the ping measurements. Latency is now timed with the high-resolution counter.</li>
-                <li><b>Set it by chatting:</b> a small window that understands sentences like "Spotify on Wi-Fi, Brave on Ethernet" through Gemini. It runs as a separate process, without admin rights.</li>
+        <article class="au-feature" id="warpshot">
+          <div class="au-feature__media au-card au-card--media pf-media" data-au-reveal="soft">
+            <img class="pf-window" src="/assets/img/warpshot.webp" width="1200" height="750" alt="Warpshot’s Windows app listing paired devices: a PC, a tablet and a phone (Turkish UI)" loading="lazy">
+          </div>
+          <div class="au-feature__copy" data-au-reveal="soft" style="--au-delay:120ms">
+            <p class="pf-kicker">Warpshot · In daily use since October 2026</p>
+            <h3 class="au-feature-title">A screenshot on your phone with one shortcut.</h3>
+            <p class="au-body-lg au-secondary">An open-source app that sends screenshots, text and files between a phone and a PC. Take a screenshot, press one shortcut, and it lands on your phone without a single window opening.</p>
+            <details class="pf-more">
+              <summary>Details<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+              <ul class="pf-facts">
+                <li><b>End-to-end encrypted P2P:</b> QUIC and TLS 1.3, with a post-quantum hybrid (X-Wing) handshake inside.</li>
+                <li><b>No accounts:</b> devices pair by QR code. The server can’t add devices to a group or read anything.</li>
+                <li><b>0.8 MB of RAM:</b> the Windows agent’s idle memory, measured on every release. CPU use is close to zero.</li>
+                <li><b>$0 server:</b> a tiny Cloudflare Worker that only authenticates devices and wakes them up.</li>
               </ul>
-              <p class="stack">Go, TUN (wintun, gVisor), Windows IP Helper API, WebView2, Gemini API; Windows, macOS and Linux</p>
-              <ul class="project-links">
-                <li><a href="https://github.com/Guidin9/mergelanes">Source code</a></li>
-                <li><a href="https://github.com/Guidin9/mergelanes/releases/latest">Download</a></li>
-              </ul>
-            </div>
-            <figure class="shot is-chart">
-              <div class="chart" role="img" aria-label="Download speed on a dormitory network: Ethernet alone 5.5 Mbit/s, Wi-Fi alone 7.5 Mbit/s, both at once through MergeLanes 5.6 plus 7.5, 13.1 Mbit/s in total.">
-                <div class="chart-head">
-                  <p class="chart-title">Download speed <span>Mbit/s</span></p>
-                  <ul class="chart-legend" aria-hidden="true"><li><i class="eth"></i>Ethernet</li><li><i class="wifi"></i>Wi-Fi</li></ul>
+            </details>
+            <p class="pf-tech">Rust, iroh, Tauri, Kotlin and Jetpack Compose, Cloudflare Workers, Firebase Cloud Messaging</p>
+            <div class="pf-links"><a class="au-link-quiet" href="https://github.com/Guidin9/warpshot">Source code<span class="au-sr-only">: Warpshot</span></a></div>
+          </div>
+        </article>
+
+        <article class="au-feature" id="mergelanes">
+          <div class="au-feature__media au-card au-card--media pf-media" data-au-reveal="soft">
+            <div class="pf-chart-wrap">
+              <div class="au-card au-card--plate pf-chart" data-bars role="img" aria-label="Download speed on a dormitory network: Ethernet alone 5.5 Mbit/s, Wi-Fi alone 7.5 Mbit/s, both at once through MergeLanes 5.6 plus 7.5, 13.1 Mbit/s in total.">
+                <strong class="au-label-s au-strong">Download speed, Mbit/s</strong>
+                <div class="pf-chart__legend" aria-hidden="true"><span><i class="pf-chart__eth"></i>Ethernet</span><span><i class="pf-chart__wifi"></i>Wi-Fi</span></div>
+                <div class="pf-chart__row" aria-hidden="true">
+                  <div class="pf-chart__label"><span>Ethernet alone</span><strong>5.5</strong></div>
+                  <div class="pf-chart__track"><div class="pf-chart__bar" style="width:42%"><span class="pf-chart__eth"></span></div></div>
                 </div>
-                <div class="chart-row"><span class="chart-label">Ethernet alone</span><span class="chart-bar"><i class="eth" style="--v:5.5" title="Ethernet: 5.5 Mbit/s"></i><b>5.5</b></span></div>
-                <div class="chart-row"><span class="chart-label">Wi-Fi alone</span><span class="chart-bar"><i class="wifi" style="--v:7.5" title="Wi-Fi: 7.5 Mbit/s"></i><b>7.5</b></span></div>
-                <div class="chart-row is-total"><span class="chart-label">With MergeLanes</span><span class="chart-bar"><i class="eth" style="--v:5.6" title="Ethernet: 5.6 Mbit/s"></i><i class="wifi" style="--v:7.5" title="Wi-Fi: 7.5 Mbit/s"></i><b>13.1 <span>(5.6 + 7.5)</span></b></span></div>
+                <div class="pf-chart__row" aria-hidden="true">
+                  <div class="pf-chart__label"><span>Wi-Fi alone</span><strong>7.5</strong></div>
+                  <div class="pf-chart__track"><div class="pf-chart__bar" style="width:57.3%"><span class="pf-chart__wifi"></span></div></div>
+                </div>
+                <div class="pf-chart__row" aria-hidden="true">
+                  <div class="pf-chart__label"><span>With MergeLanes</span><strong>13.1 <span class="pf-chart__parts">(5.6 + 7.5)</span></strong></div>
+                  <div class="pf-chart__track"><div class="pf-chart__bar" style="width:100%"><span class="pf-chart__eth" style="flex:42.7"></span><span class="pf-chart__wifi" style="flex:57.3"></span></div></div>
+                </div>
+                <p class="pf-chart__note">Measured on a dormitory network that limits each device</p>
               </div>
-              <figcaption>Measured on a dormitory network that limits each device</figcaption>
-            </figure>
-          </article>
+            </div>
+          </div>
+          <div class="au-feature__copy" data-au-reveal="soft" style="--au-delay:120ms">
+            <p class="pf-kicker">MergeLanes · November 2026</p>
+            <h3 class="au-feature-title">Every connection at once.</h3>
+            <p class="au-body-lg au-secondary">A network tool that uses Ethernet, Wi-Fi and a phone’s hotspot at the same time. It is a fork of the open-source net-merge; I added the lanes, which choose the connection each app uses.</p>
+            <details class="pf-more">
+              <summary>Details<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+              <ul class="pf-facts">
+                <li><b>Speeds add up:</b> every new connection goes to one of the links. A download’s parallel connections spread over all of them, even when they go to the same server.</li>
+                <li><b>A lane per app, no setup:</b> games and voice chat stay on the lowest-ping link and everything else is merged. It reads which app opened each connection from Windows’ connection table; one click in the tray menu changes it.</li>
+                <li><b>Fixed by measuring:</b> Windows’ coarse 15.6 ms clock was skewing the ping measurements. Latency is now timed with the high-resolution counter.</li>
+                <li><b>Set it by chatting:</b> a small window that understands sentences like “Spotify on Wi-Fi, Brave on Ethernet” through Gemini. It runs as a separate process, without admin rights.</li>
+              </ul>
+            </details>
+            <p class="pf-tech">Go, TUN (wintun, gVisor), Windows IP Helper API, WebView2, Gemini API; Windows, macOS and Linux</p>
+            <div class="pf-links">
+              <a class="au-link-quiet" href="https://github.com/Guidin9/mergelanes">Source code<span class="au-sr-only">: MergeLanes</span></a>
+              <a class="au-link-quiet" href="https://github.com/Guidin9/mergelanes/releases/latest">Download<span class="au-sr-only">: MergeLanes</span></a>
+            </div>
+          </div>
+        </article>
 
-          <article class="project" id="on-air">
-            <div>
-              <h3>On Air</h3>
-              <p class="where">Internship at Mega Bilgisayar, 2026</p>
-              <p class="summary">Turns on the "On Air" sign at the door when your camera or microphone is in use. It's a Windows app, a battery-powered ESP32-C3 device and a 3D-printed enclosure.</p>
-              <ul class="facts">
+        <article class="au-feature" id="on-air">
+          <div class="au-feature__media au-card au-card--media pf-object" data-au-reveal="soft">
+            <img src="/assets/img/onair.webp" width="1000" height="683" alt="3D model of a rectangular box with ON AIR on its top face" loading="lazy">
+          </div>
+          <div class="au-feature__copy" data-au-reveal="soft" style="--au-delay:120ms">
+            <p class="pf-kicker">On Air · 2026</p>
+            <h3 class="au-feature-title">The light at the door turns on with the camera.</h3>
+            <p class="au-body-lg au-secondary">Turns on the “On Air” sign at the door when your camera or microphone is in use. It’s a Windows app, a battery-powered ESP32-C3 device and a 3D-printed enclosure.</p>
+            <details class="pf-more">
+              <summary>Details<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+              <ul class="pf-facts">
                 <li><b>Near-zero load:</b> watches the same registry keys Windows reads for its own privacy indicator, event-driven, with no CPU use at idle.</li>
-                <li><b>Secure link:</b> encrypted, bonded Bluetooth LE. The sign ignores devices it hasn't paired with and switches itself off if it hears nothing for 30 minutes.</li>
+                <li><b>Secure link:</b> encrypted, bonded Bluetooth LE. The sign ignores devices it hasn’t paired with and switches itself off if it hears nothing for 30 minutes.</li>
                 <li><b>One-file install:</b> an EXE that installs and uninstalls itself without admin rights.</li>
                 <li><b>Battery life:</b> about 4 weeks on 3000 mAh with power management enabled (estimate).</li>
               </ul>
-              <p class="stack">C# and .NET 10, WinRT Bluetooth, ESP32-C3, NimBLE, Arduino, 3D printing</p>
-              <ul class="project-links">
-                <li><a href="https://github.com/Guidin9/onair-ble">Source code</a></li>
-                <li><a href="https://github.com/Guidin9/onair-ble/releases/latest">Download for Windows</a></li>
-              </ul>
+            </details>
+            <p class="pf-tech">C# and .NET 10, WinRT Bluetooth, ESP32-C3, NimBLE, Arduino, 3D printing</p>
+            <div class="pf-links">
+              <a class="au-link-quiet" href="https://github.com/Guidin9/onair-ble">Source code<span class="au-sr-only">: On Air</span></a>
+              <a class="au-link-quiet" href="https://github.com/Guidin9/onair-ble/releases/latest">Download for Windows<span class="au-sr-only">: On Air</span></a>
             </div>
-            <figure class="shot is-render">
-              <img src="/assets/img/onair.webp" width="846" height="562" loading="lazy" alt="3D model of a rectangular box with ON AIR on its top face">
-              <figcaption>3D model of the enclosure</figcaption>
-            </figure>
-          </article>
+          </div>
+        </article>
 
-          <article class="project" id="prizma">
-            <div>
-              <h3>Prizma</h3>
-              <p class="where">Personal project, November 2026</p>
-              <p class="summary">Open-source RGB lighting software for the Redragon K617 Fizz keyboard. It manages the keyboard's own effects and adds live effects driven by music, the screen and key presses. A replacement for the vendor's app.</p>
-              <ul class="facts">
-                <li><b>Live effects:</b> it splits the sound Windows is playing into frequency bands and turns them into light, carries the screen's colours onto the keys and reacts to typing. Sound and screen are captured only while such an effect is on.</li>
+        <article class="au-feature" id="prizma">
+          <div class="au-feature__media au-card au-card--media pf-media" data-au-reveal="soft">
+            <img class="pf-window" src="/assets/img/prizma.webp" width="1200" height="750" alt="Prizma’s lighting screen: a rainbow effect previewed on a Turkish keyboard layout above the effect list" loading="lazy">
+          </div>
+          <div class="au-feature__copy" data-au-reveal="soft" style="--au-delay:120ms">
+            <p class="pf-kicker">Prizma · November 2026</p>
+            <h3 class="au-feature-title">Keyboard lighting, driven by music and the screen.</h3>
+            <p class="au-body-lg au-secondary">Open-source RGB lighting software for the Redragon K617 Fizz keyboard. It manages the keyboard’s own effects and adds live effects driven by music, the screen and key presses.</p>
+            <details class="pf-more">
+              <summary>Details<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+              <ul class="pf-facts">
+                <li><b>Live effects:</b> it splits the sound Windows is playing into frequency bands and turns them into light, carries the screen’s colours onto the keys and reacts to typing. Sound and screen are captured only while such an effect is on.</li>
                 <li><b>Layer editor:</b> effects stack on top of each other, each layer covers a group of keys (say WASD in red over fire) and blends with the ones below.</li>
-                <li><b>True colour:</b> blue came out far too strong on the keyboard's LEDs. A correction tuned by eye against side-by-side swatches (gamma 2.2, blue ×0.45) makes on-screen colours look the same on the keys.</li>
+                <li><b>True colour:</b> blue came out far too strong on the keyboard’s LEDs. A correction tuned by eye against side-by-side swatches (gamma 2.2, blue ×0.45) makes on-screen colours look the same on the keys.</li>
                 <li><b>6 MB when closed:</b> closing the window shuts the interface down completely while live effects keep running in Rust. In the tray it uses 6 MB of RAM and next to no CPU (measured).</li>
               </ul>
-              <p class="stack">Rust, Tauri 2, Svelte 5, USB HID (hidapi), WASAPI</p>
-              <ul class="project-links">
-                <li><a href="https://github.com/Guidin9/prizma">Source code</a></li>
-                <li><a href="https://github.com/Guidin9/prizma/releases/latest">Download for Windows</a></li>
-              </ul>
+            </details>
+            <p class="pf-tech">Rust, Tauri 2, Svelte 5, USB HID (hidapi), WASAPI</p>
+            <div class="pf-links">
+              <a class="au-link-quiet" href="https://github.com/Guidin9/prizma">Source code<span class="au-sr-only">: Prizma</span></a>
+              <a class="au-link-quiet" href="https://github.com/Guidin9/prizma/releases/latest">Download for Windows<span class="au-sr-only">: Prizma</span></a>
             </div>
-            <figure class="shot">
-              <img src="/assets/img/prizma.webp" width="1200" height="750" loading="lazy" alt="Prizma's lighting screen: a rainbow effect previewed on a Turkish keyboard layout above the effect list">
-              <figcaption>Keyboard effects screen</figcaption>
-            </figure>
-          </article>
+          </div>
+        </article>
 
-          <article class="project" id="epirate">
-            <div>
-              <h3>EpiRate</h3>
-              <p class="where">Personal project, October 2026</p>
-              <p class="summary">A browser extension that shows the IMDb rating of the Prime Video episode you're watching, right under the episode title in the player. Works in Chrome, Brave and Edge.</p>
-              <ul class="facts">
-                <li><b>Season chart:</b> click the badge to see every episode's rating. Titles of upcoming episodes stay hidden, so no spoilers.</li>
-                <li><b>Smart matching:</b> finds the right show even from localized titles such as <span lang="tr">"Yüzüklerin Efendisi: Güç Yüzükleri"</span>.</li>
-                <li><b>Interface in 12 languages,</b> and it reads Prime Video's episode line in 34.</li>
+        <article class="au-feature" id="epirate">
+          <div class="au-feature__media au-card au-card--media pf-media" data-au-reveal="soft">
+            <img class="pf-window" src="/assets/img/epirate-en.webp" width="1200" height="750" alt="IMDb rating badge under the episode title in the Prime Video player" loading="lazy">
+          </div>
+          <div class="au-feature__copy" data-au-reveal="soft" style="--au-delay:120ms">
+            <p class="pf-kicker">EpiRate · October 2026</p>
+            <h3 class="au-feature-title">The episode’s IMDb rating, inside the player.</h3>
+            <p class="au-body-lg au-secondary">A browser extension that shows the IMDb rating of the Prime Video episode you’re watching, right under the episode title in the player. Works in Chrome, Brave and Edge.</p>
+            <details class="pf-more">
+              <summary>Details<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+              <ul class="pf-facts">
+                <li><b>Season chart:</b> click the badge to see every episode’s rating. Titles of upcoming episodes stay hidden, so no spoilers.</li>
+                <li><b>Smart matching:</b> finds the right show even from localized titles such as <span lang="tr">“Yüzüklerin Efendisi: Güç Yüzükleri”</span>.</li>
+                <li><b>Interface in 12 languages,</b> and it reads Prime Video’s episode line in 34.</li>
                 <li><b>No account, no ads, no tracking.</b> Results are cached on your device only.</li>
               </ul>
-              <p class="stack">JavaScript, Chrome extension (Manifest V3), tests in headless Chrome</p>
-              <ul class="project-links">
-                <li><a href="https://github.com/Guidin9/epirate">Source code</a></li>
-              </ul>
-            </div>
-            <figure class="shot">
-              <img src="/assets/img/epirate-en.webp" width="1200" height="750" loading="lazy" alt="IMDb rating badge under the episode title in the Prime Video player">
-              <figcaption>The episode's rating, under the title in the player</figcaption>
-            </figure>
-          </article>
+            </details>
+            <p class="pf-tech">JavaScript, Chrome extension (Manifest V3), tests in headless Chrome</p>
+            <div class="pf-links"><a class="au-link-quiet" href="https://github.com/Guidin9/epirate">Source code<span class="au-sr-only">: EpiRate</span></a></div>
+          </div>
+        </article>
 
-          <article class="project" id="heatmap">
-            <div>
-              <h3>Server room heatmap</h3>
-              <p class="where">Internship at Mega Bilgisayar, July 2026</p>
-              <p class="summary">A monitoring system that measures temperature at ten points in a server rack and shows hot spots on a 3D heatmap, live in the browser and on a small desk display.</p>
-              <ul class="facts">
+        <article class="au-feature" id="heatmap">
+          <div class="au-feature__media au-card au-card--media pf-media" data-au-reveal="soft">
+            <img class="pf-window" src="/assets/img/rack-thermal.webp" width="1200" height="750" alt="3D heatmap of a server rack with a list of ten sensor temperatures on the right (Turkish UI)" loading="lazy">
+          </div>
+          <div class="au-feature__copy" data-au-reveal="soft" style="--au-delay:120ms">
+            <p class="pf-kicker">Server room heatmap · Internship at Mega Bilgisayar, July 2026</p>
+            <h3 class="au-feature-title">The rack’s hot spots, on a 3D map.</h3>
+            <p class="au-body-lg au-secondary">A monitoring system that measures temperature at ten points in a server rack and shows hot spots on a 3D heatmap, live in the browser and on a small desk display.</p>
+            <details class="pf-more">
+              <summary>Details<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+              <ul class="pf-facts">
                 <li><b>Hardware:</b> ESP32-S3, ten MCP9700 temperature sensors and a DHT11 for the room.</li>
                 <li><b>3D view:</b> IDW interpolation between the sensors in Three.js, also drawn on an M5Stack Core2 screen.</li>
-                <li><b>No router setup:</b> the devices meet at a server on Azure over whatever Wi-Fi they're on. That's why ESP-NOW was dropped.</li>
+                <li><b>No router setup:</b> the devices meet at a server on Azure over whatever Wi-Fi they’re on. That’s why ESP-NOW was dropped.</li>
                 <li><b>Backend:</b> Node.js, Express and SQLite, set up with a single Docker command.</li>
               </ul>
-              <p class="stack">C++ (Arduino), MicroPython, Node.js, Express, SQLite, Three.js, Chart.js, Docker, Azure</p>
-              <ul class="project-links">
-                <li><a href="https://github.com/Guidin9/server-room-heatmap">Source code</a></li>
-              </ul>
-            </div>
-            <figure class="shot">
-              <img src="/assets/img/rack-thermal.webp" width="1200" height="750" loading="lazy" alt="3D heatmap of a server rack with a list of ten sensor temperatures on the right (Turkish UI)">
-              <figcaption>Web interface with simulated data</figcaption>
-            </figure>
-          </article>
-
-        </div>
-
-        <h3 class="minor-title">Other projects</h3>
-        <ul class="minor">
-          <li id="claude-usage-footer">
-            <h4>claude-usage-footer</h4>
-            <p>A Claude Code plugin that keeps the remaining 5-hour usage limit visible in the footer. No network calls, no background process.</p>
-            <p class="terminal"><samp><span class="nw">⏵⏵ auto mode on</span> &nbsp; <span class="nw"><span class="ok">5h: 62% left</span> · resets 05:30</span></samp></p>
-            <p class="stack">TypeScript, Claude Code plugin API</p>
-            <ul class="project-links"><li><a href="https://github.com/Guidin9/claude-usage-footer">Source code</a></li></ul>
-          </li>
-          <li id="liquid-glass-design">
-            <h4>liquid-glass-design</h4>
-            <p>A Claude Code skill that builds interfaces in Apple's Liquid Glass design language, with rules and templates for Android, web, Windows, SwiftUI and Flutter.</p>
-            <p class="stack">Jetpack Compose, CSS, WinUI 3, SwiftUI, Flutter</p>
-            <ul class="project-links"><li><a href="https://github.com/Guidin9/liquid-glass-design">Source code</a></li></ul>
-          </li>
-          <li id="restoranmanage">
-            <h4>RestoranManage</h4>
-            <p>QR menu and table billing for small restaurants and cafés: guest, kitchen, waiter, cashier and admin screens, a three-stage order flow and a daily revenue summary. Deployed on Azure with Docker.</p>
-            <p class="stack">Laravel 13, React 19, MySQL, Docker, Azure</p>
-            <ul class="project-links"><li><a href="https://github.com/Guidin9/RestoranManage">Source code</a></li></ul>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section" id="experience" aria-labelledby="experience-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="experience-title">Experience and education</h2>
-        </div>
-
-        <ol class="timeline" reversed>
-          <li>
-            <div class="when"><time datetime="2026-07">July</time> – <time datetime="2026-08">August 2026</time></div>
-            <div>
-              <h3>Software development intern</h3>
-              <p class="org">Mega Bilgisayar Tic. Ltd. Şti., Ankara, Türkiye</p>
-              <p>I built in-house projects that combine hardware and software, working on every layer from device firmware to the Windows and web side.</p>
-              <ul>
-                <li><a href="#on-air">On Air</a>: the Windows app, ESP32-C3 firmware and 3D-printed enclosure for a sign that lights up when the camera or microphone is on.</li>
-                <li><a href="#heatmap">Server room heatmap</a>: ten-sensor measurement with an ESP32-S3, a Dockerized backend on Azure and a 3D heatmap interface.</li>
-              </ul>
-            </div>
-          </li>
-          <li>
-            <div class="when"><time datetime="2021">2021</time> – <time datetime="2027">2027</time> (expected)</div>
-            <div>
-              <h3>B.Sc. Software Engineering (taught in English)</h3>
-              <p class="org">Eastern Mediterranean University (EMU), Famagusta, North Cyprus</p>
-              <p>Final year. Graduation project: an AI-assisted real estate platform for North Cyprus (team project, in progress).</p>
-              <p>Selected courses: Object-Oriented Programming (Java), Data Structures, Algorithm Analysis, Software Quality Assurance and Testing, Client-Server Programming.</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section" id="technologies" aria-labelledby="tech-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="tech-title">Technologies I use</h2>
-          <p class="section-note">What I've used in my projects and coursework.</p>
-        </div>
-        <dl class="tech">
-          <div><dt>Programming</dt><dd>Kotlin, Rust, Go, C#, TypeScript, JavaScript, PHP, Python, Java, C++ (Arduino), SQL</dd></div>
-          <div><dt>Mobile</dt><dd>Android (Jetpack Compose), Flutter</dd></div>
-          <div><dt>Web</dt><dd>React, Vue, Svelte, Vite, Tailwind CSS, Laravel, Node.js, Express, Three.js</dd></div>
-          <div><dt>Desktop</dt><dd>.NET (WinForms, WinRT), Tauri, WebView2</dd></div>
-          <div><dt>Infrastructure</dt><dd>Docker, Azure, Cloudflare Workers, Firebase, Caddy, Git, GitHub Actions</dd></div>
-          <div><dt>Hardware</dt><dd>ESP32 (S3, C3), Bluetooth LE, USB HID, sensors, M5Stack, 3D printing</dd></div>
-          <div><dt>AI</dt><dd>Building with Claude Code, writing plugins and skills, Gemini API</dd></div>
-          <div><dt>Design</dt><dd>Figma</dd></div>
-          <div><dt>Languages</dt><dd>Turkish (native), English (B2+, my language of study)</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <section class="section" id="contact" aria-labelledby="contact-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="contact-title">Contact</h2>
-        </div>
-        <div class="contact-grid">
-          <div>
-            <a class="mail" href="mailto:contact@mertdemirdoven.me">contact@<wbr>mertdemirdoven.me</a>
-            <p class="contact-note">Write to me about an internship, a job or a project together. I split my time between Mersin, Türkiye and Famagusta, North Cyprus.</p>
-            <ul class="socials">
-              <li><a href="https://github.com/Guidin9" rel="me">GitHub</a></li>
-              <li><a href="https://www.linkedin.com/in/mertdemirdoven/" rel="me">LinkedIn</a></li>
-              <li><a href="https://x.com/mrt_dmrdvn1" rel="me">X</a></li>
-              <li><a href="https://instagram.com/mertdemirdovenn" rel="me">Instagram</a></li>
-              <li><a href="https://www.youtube.com/@Guidin9" rel="me">YouTube</a></li>
-              <li><a href="https://discordapp.com/users/401447519693045770" rel="me">Discord</a></li>
-            </ul>
+            </details>
+            <p class="pf-tech">C++ (Arduino), MicroPython, Node.js, Express, SQLite, Three.js, Chart.js, Docker, Azure</p>
+            <div class="pf-links"><a class="au-link-quiet" href="https://github.com/Guidin9/server-room-heatmap">Source code<span class="au-sr-only">: server room heatmap</span></a></div>
           </div>
+        </article>
+      </div>
+    </section>
 
+    <!-- Other work -->
+    <section class="au-container" aria-labelledby="other-title">
+      <h2 id="other-title" class="au-section-title au-center" data-au-words="once" style="margin-bottom:3rem">Other projects.</h2>
+      <div class="au-card-grid">
+        <a class="au-link-card" id="claude-usage-footer" data-au-reveal style="--au-delay:0ms" href="https://github.com/Guidin9/claude-usage-footer">
+          <span class="au-tone-icon au-tone-icon--info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>
+          <span class="au-link-card__body"><span class="au-link-card__title">claude-usage-footer</span><span class="au-link-card__text">Claude Code plugin · keeps what’s left of the 5-hour limit in the footer</span></span>
+          <svg class="au-link-card__arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+        <a class="au-link-card" id="liquid-glass-design" data-au-reveal style="--au-delay:60ms" href="https://github.com/Guidin9/liquid-glass-design">
+          <span class="au-tone-icon au-tone-icon--info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M8 9h8"/></svg></span>
+          <span class="au-link-card__body"><span class="au-link-card__title">liquid-glass-design</span><span class="au-link-card__text">Claude Code skill · Liquid Glass interfaces for Android, the web and Windows</span></span>
+          <svg class="au-link-card__arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+        <a class="au-link-card" id="restoranmanage" data-au-reveal style="--au-delay:120ms" href="https://github.com/Guidin9/RestoranManage">
+          <span class="au-tone-icon au-tone-icon--neutral"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-2 6 0 8v10"/></svg></span>
+          <span class="au-link-card__body"><span class="au-link-card__title">RestoranManage</span><span class="au-link-card__text">QR menu and billing system · Laravel, React · demo offline</span></span>
+          <svg class="au-link-card__arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Experience and education -->
+    <section class="au-container" id="experience" aria-labelledby="exp-title">
+      <h2 id="exp-title" class="au-section-title au-center" data-au-words="once" style="margin-bottom:3rem">Experience and education.</h2>
+      <div class="au-list-card pf-narrow">
+        <div data-au-reveal>
+          <span class="au-tone-icon au-tone-icon--neutral"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/></svg></span>
           <div>
-            <p class="notice" data-sent hidden role="status">Your message was sent. I'll get back to you soon.</p>
-            <form class="form" action="https://formsubmit.co/anilsudemert@gmail.com" method="POST">
-              <input type="hidden" name="_subject" value="New message from mertdemirdoven.me (EN)">
-              <input type="hidden" name="_captcha" value="false">
-              <input type="hidden" name="_template" value="table">
-              <input type="hidden" name="_next" value="https://mertdemirdoven.me/en/?success=true#contact">
-              <div class="hp" aria-hidden="true"><label>Leave empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
-              <div class="row">
-                <div class="field">
-                  <label for="full-name">Name</label>
-                  <input id="full-name" type="text" name="name" autocomplete="name" required>
-                </div>
-                <div class="field">
-                  <label for="email">Email</label>
-                  <input id="email" type="email" name="email" autocomplete="email" required>
-                </div>
-              </div>
-              <div class="field">
-                <label for="message">Message</label>
-                <textarea id="message" name="message" required></textarea>
-              </div>
-              <button class="btn" type="submit">Send message</button>
-            </form>
+            <p class="pf-row-title">Software development intern</p>
+            <p class="pf-row-meta">Mega Bilgisayar Tic. Ltd. Şti., Ankara, Türkiye · July – August 2026</p>
+            <p class="pf-row-body">I built in-house projects that combine hardware and software, working on every layer from device firmware to the Windows and web side.</p>
+            <p class="pf-row-body">One of my internship projects: the <a class="au-link" href="#heatmap">server room heatmap</a>.</p>
+          </div>
+        </div>
+        <div data-au-reveal style="--au-delay:80ms">
+          <span class="au-tone-icon au-tone-icon--neutral"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/></svg></span>
+          <div>
+            <p class="pf-row-title">B.Sc. Software Engineering (taught in English)</p>
+            <p class="pf-row-meta">Eastern Mediterranean University (EMU), Famagusta, North Cyprus · 2021 – 2027 (expected)</p>
+            <p class="pf-row-body">Final year. Graduation project: an AI-assisted real estate platform for North Cyprus (team project, in progress).</p>
+            <p class="pf-row-body">Selected courses: Object-Oriented Programming (Java), Data Structures, Algorithm Analysis, Software Quality Assurance and Testing, Client-Server Programming.</p>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Technologies -->
+    <section class="au-container" id="technologies" aria-labelledby="tech-title">
+      <div class="section-head au-copy-block" style="margin-bottom:3rem">
+        <h2 id="tech-title" class="au-section-title" data-au-words="once">Technologies I use.</h2>
+        <p class="au-body-lg au-secondary au-measure" data-au-reveal style="--au-delay:200ms">What I’ve used in my projects and coursework.</p>
+      </div>
+      <dl class="pf-techlist pf-narrow">
+        <div data-au-reveal style="--au-delay:0ms"><dt>Programming</dt><dd>Kotlin, Rust, Go, C#, TypeScript, JavaScript, PHP, Python, Java, C++ (Arduino), SQL</dd></div>
+        <div data-au-reveal style="--au-delay:40ms"><dt>Mobile</dt><dd>Android (Jetpack Compose), Flutter</dd></div>
+        <div data-au-reveal style="--au-delay:80ms"><dt>Web</dt><dd>React, Vue, Svelte, Vite, Tailwind CSS, Laravel, Node.js, Express, Three.js</dd></div>
+        <div data-au-reveal style="--au-delay:120ms"><dt>Desktop</dt><dd>.NET (WinForms, WinRT), Tauri, WebView2</dd></div>
+        <div data-au-reveal style="--au-delay:160ms"><dt>Infrastructure</dt><dd>Docker, Azure, Cloudflare Workers, Firebase, Caddy, Git, GitHub Actions</dd></div>
+        <div data-au-reveal style="--au-delay:200ms"><dt>Hardware</dt><dd>ESP32 (S3, C3), Bluetooth LE, USB HID, sensors, M5Stack, 3D printing</dd></div>
+        <div data-au-reveal style="--au-delay:240ms"><dt>AI</dt><dd>Building with Claude Code, writing plugins and skills, Gemini API</dd></div>
+        <div data-au-reveal style="--au-delay:280ms"><dt>Design</dt><dd>Figma</dd></div>
+        <div data-au-reveal style="--au-delay:320ms"><dt>Languages</dt><dd>Turkish (native), English (B2+, my language of study)</dd></div>
+      </dl>
+    </section>
+
+    <!-- Contact -->
+    <section class="au-container" id="contact" aria-labelledby="contact-title">
+      <div class="section-head au-copy-block">
+        <h2 id="contact-title" class="au-section-title" data-au-words="once">Let’s build something together.</h2>
+        <p class="au-body-lg au-secondary au-measure" data-au-reveal style="--au-delay:200ms">Write to me about an internship, a job or a project together. I split my time between Mersin, Türkiye and Famagusta, North Cyprus.</p>
+        <a class="pf-email" data-au-reveal style="--au-delay:280ms" href="mailto:contact@mertdemirdoven.me">contact@mertdemirdoven.me</a>
+        <div class="pf-actions" data-au-reveal style="--au-delay:360ms">
+          <a class="au-btn" href="mailto:contact@mertdemirdoven.me">Send an email</a>
+          <a class="au-btn au-btn--secondary" href="/assets/Cv/Mert_Demirdoven_CV_EN.pdf" download>Download CV (PDF)</a>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <p>© 2026 Mert Demirdöven</p>
-      <p>Last updated: <time datetime="2026-11-27">November 2026</time></p>
+  <footer class="au-footer au-container">
+    <nav class="au-footer__nav au-section-title" aria-label="Footer menu">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#technologies">Technologies</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <svg class="au-footer__wordmark" data-fit-wordmark viewBox="0 0 1000 250" role="img" aria-label="Mert Demirdöven">
+      <text x="500" y="200" text-anchor="middle" fill="currentColor" style="font-family: var(--au-font-serif); font-size: 280px; letter-spacing: -0.04em">Mert Demirdöven</text>
+    </svg>
+    <div class="au-footer__meta au-body">
+      <p>Software Engineering, Eastern Mediterranean University</p>
+      <p class="au-strong">Small, simple, useful.</p>
+      <p>© 2026 Mert Demirdöven · Last updated: <time datetime="2026-12-05">December 2026</time></p>
+    </div>
+    <div class="au-footer__links">
+      <a href="https://github.com/Guidin9" rel="me">GitHub</a>
+      <a href="https://www.linkedin.com/in/mertdemirdoven/" rel="me">LinkedIn</a>
+      <a href="https://x.com/mrt_dmrdvn1" rel="me">X</a>
+      <a href="https://instagram.com/mertdemirdovenn" rel="me">Instagram</a>
+      <a href="https://www.youtube.com/@Guidin9" rel="me">YouTube</a>
+      <a href="https://discordapp.com/users/401447519693045770" rel="me">Discord</a>
+      <a href="/" hreflang="tr" lang="tr">Türkçe</a>
     </div>
   </footer>
 
-  <script src="/assets/js/site.js" defer></script>
+  <!-- Menu -->
+  <div id="menu" class="au-menu" popover role="dialog" aria-label="Menu">
+    <div class="au-menu__top">
+      <div class="au-segmented" role="group" aria-label="Theme" data-theme-switch>
+        <button type="button" data-value="system" aria-label="System"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8"/></svg></button>
+        <button type="button" data-value="light" aria-label="Light"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+        <button type="button" data-value="dark" aria-label="Dark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      </div>
+      <button class="au-btn au-btn--secondary au-btn--icon-md" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Close menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <nav class="au-menu__nav" aria-label="Page sections">
+      <a href="#projects" data-close-menu>Projects</a>
+      <a href="#experience" data-close-menu>Experience</a>
+      <a href="#technologies" data-close-menu>Technologies</a>
+      <a href="#contact" data-close-menu>Contact</a>
+    </nav>
+    <div class="au-menu__meta">
+      <a href="/assets/Cv/Mert_Demirdoven_CV_EN.pdf" download>CV</a>
+      <a href="https://github.com/Guidin9">GitHub</a>
+      <a href="https://www.linkedin.com/in/mertdemirdoven/">LinkedIn</a>
+      <a href="/" hreflang="tr" lang="tr">Türkçe</a>
+    </div>
+  </div>
+
+
+  <script src="/assets/js/america-ui.js"></script>
+  <script src="/assets/js/portfolio.js"></script>
 </body>
 </html>
